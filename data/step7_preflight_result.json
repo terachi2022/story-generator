@@ -1,0 +1,24 @@
+{
+  "ready": false,
+  "checks": {
+    "step6_5_rejected": true,
+    "required_files_exist": true,
+    "mlflow_ready": true,
+    "gpt_oss_endpoint_configured": false,
+    "gpt_oss_endpoint_reachable": false,
+    "gpt_oss_model_visible": false,
+    "holdout_has_minimum_cases": false,
+    "human_pairwise_assignments_ready": false
+  },
+  "holdout": {
+    "ready_cases": 1,
+    "minimum_cases": 9
+  },
+  "next_actions": [
+    "gpt_oss_endpoint_configured",
+    "gpt_oss_endpoint_reachable",
+    "gpt_oss_model_visible",
+    "holdout_has_minimum_cases",
+    "human_pairwise_assignments_ready"
+  ]
+}

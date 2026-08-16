@@ -1,0 +1,60 @@
+{
+  "story_id": "isekai_tool_maximize",
+  "characters": [
+    {"id": "ren", "name": "佐藤蓮", "role": "protagonist"},
+    {"id": "lio", "name": "リオ", "role": "guide"},
+    {"id": "marta", "name": "マルタ", "role": "craftswoman"}
+  ],
+  "relationship_states": [
+    {
+      "source": "ren", "target": "lio", "valid_from_episode": 1,
+      "valid_to_episode": 2, "relation": "strangers", "trust": 1,
+      "stance": "互いに警戒している", "known_facts": []
+    },
+    {
+      "source": "ren", "target": "lio", "valid_from_episode": 3,
+      "valid_to_episode": 7, "relation": "temporary_allies", "trust": 3,
+      "stance": "利害の一致から協力する", "known_facts": ["蓮の能力は壊れた道具に作用する"]
+    },
+    {
+      "source": "ren", "target": "lio", "valid_from_episode": 8,
+      "valid_to_episode": null, "relation": "trusted_partners", "trust": 5,
+      "stance": "互いの弱点を預けられる", "known_facts": ["蓮が異世界から来た", "リオが故郷を失った"]
+    },
+    {
+      "source": "ren", "target": "marta", "valid_from_episode": 2,
+      "valid_to_episode": 5, "relation": "customer_and_craftswoman", "trust": 2,
+      "stance": "能力への疑いと職人としての関心が混在する", "known_facts": []
+    }
+  ],
+  "plot_nodes": [
+    {
+      "id": "main_arrival", "line": "main", "episode": 1,
+      "label": "異世界到着と能力の兆候", "status": "current",
+      "requires": [], "reveals": ["壊れた道具が一瞬だけ正常に動く"]
+    },
+    {
+      "id": "sub_lio_suspicion", "line": "lio_secret", "episode": 1,
+      "label": "リオが蓮を監視する", "status": "current",
+      "requires": [], "reveals": ["リオは蓮の手元を観察している"]
+    },
+    {
+      "id": "cross_repair", "line": "intersection", "episode": 3,
+      "label": "修理依頼で本筋とリオの秘密が交差する", "status": "future",
+      "requires": ["main_arrival", "sub_lio_suspicion"],
+      "reveals": ["リオが壊れた道具を意図的に持ち込んだ"]
+    },
+    {
+      "id": "main_town_rebuild", "line": "main", "episode": 8,
+      "label": "辺境の町の再建を始める", "status": "future",
+      "requires": ["cross_repair"], "reveals": ["町の衰退には人為的な原因がある"]
+    }
+  ],
+  "intersections": [
+    {
+      "node_id": "cross_repair", "main_line": "main",
+      "sub_line": "lio_secret", "episode": 3,
+      "effect": "能力の実証とリオの目的の進展を同じ出来事で起こす"
+    }
+  ]
+}

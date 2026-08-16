@@ -1,0 +1,162 @@
+{
+  "$defs": {
+    "EpisodeEntry": {
+      "properties": {
+        "episode": {
+          "minimum": 1,
+          "title": "Episode",
+          "type": "integer"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "excerpts": {
+          "items": {
+            "$ref": "#/$defs/Excerpt"
+          },
+          "title": "Excerpts",
+          "type": "array"
+        },
+        "facts_asserted": {
+          "items": {
+            "$ref": "#/$defs/Fact"
+          },
+          "title": "Facts Asserted",
+          "type": "array"
+        },
+        "open_loops_opened": {
+          "items": {
+            "$ref": "#/$defs/OpenLoop"
+          },
+          "title": "Open Loops Opened",
+          "type": "array"
+        },
+        "open_loops_resolved": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Open Loops Resolved",
+          "type": "array"
+        }
+      },
+      "required": [
+        "episode",
+        "summary",
+        "excerpts",
+        "facts_asserted",
+        "open_loops_opened",
+        "open_loops_resolved"
+      ],
+      "title": "EpisodeEntry",
+      "type": "object"
+    },
+    "Excerpt": {
+      "properties": {
+        "scene": {
+          "minimum": 1,
+          "title": "Scene",
+          "type": "integer"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "scene",
+        "text"
+      ],
+      "title": "Excerpt",
+      "type": "object"
+    },
+    "Fact": {
+      "properties": {
+        "fact_id": {
+          "title": "Fact Id",
+          "type": "string"
+        },
+        "subject": {
+          "title": "Subject",
+          "type": "string"
+        },
+        "predicate": {
+          "title": "Predicate",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "string"
+        },
+        "confidence": {
+          "title": "Confidence",
+          "type": "string"
+        }
+      },
+      "required": [
+        "fact_id",
+        "subject",
+        "predicate",
+        "value",
+        "confidence"
+      ],
+      "title": "Fact",
+      "type": "object"
+    },
+    "OpenLoop": {
+      "properties": {
+        "loop_id": {
+          "title": "Loop Id",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "target_episode": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target Episode"
+        }
+      },
+      "required": [
+        "loop_id",
+        "description"
+      ],
+      "title": "OpenLoop",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "schema_version": {
+      "default": "episode-ledger-v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "story_id": {
+      "title": "Story Id",
+      "type": "string"
+    },
+    "episodes": {
+      "items": {
+        "$ref": "#/$defs/EpisodeEntry"
+      },
+      "title": "Episodes",
+      "type": "array"
+    }
+  },
+  "required": [
+    "story_id",
+    "episodes"
+  ],
+  "title": "EpisodeLedger",
+  "type": "object"
+}

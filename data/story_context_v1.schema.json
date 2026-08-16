@@ -1,0 +1,225 @@
+{
+  "$defs": {
+    "EpisodeBoundary": {
+      "properties": {
+        "immutable_facts": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Immutable Facts",
+          "type": "object"
+        },
+        "episode_role": {
+          "enum": [
+            "prologue",
+            "main_story_opening"
+          ],
+          "title": "Episode Role",
+          "type": "string"
+        },
+        "episode_intent": {
+          "title": "Episode Intent",
+          "type": "string"
+        },
+        "allowed_end_state": {
+          "title": "Allowed End State",
+          "type": "string"
+        },
+        "future_plot_to_preserve": {
+          "title": "Future Plot To Preserve",
+          "type": "string"
+        }
+      },
+      "required": [
+        "immutable_facts",
+        "episode_role",
+        "episode_intent",
+        "allowed_end_state",
+        "future_plot_to_preserve"
+      ],
+      "title": "EpisodeBoundary",
+      "type": "object"
+    },
+    "GenerationConstraints": {
+      "properties": {
+        "episode_min_characters": {
+          "default": 4500,
+          "title": "Episode Min Characters",
+          "type": "integer"
+        },
+        "episode_max_characters": {
+          "default": 8000,
+          "title": "Episode Max Characters",
+          "type": "integer"
+        },
+        "scene_count": {
+          "default": 4,
+          "title": "Scene Count",
+          "type": "integer"
+        },
+        "scene_min_characters": {
+          "default": 1150,
+          "title": "Scene Min Characters",
+          "type": "integer"
+        }
+      },
+      "title": "GenerationConstraints",
+      "type": "object"
+    },
+    "RuntimeContext": {
+      "properties": {
+        "story_id": {
+          "title": "Story Id",
+          "type": "string"
+        },
+        "current_episode": {
+          "minimum": 1,
+          "title": "Current Episode",
+          "type": "integer"
+        },
+        "current_scene": {
+          "maximum": 4,
+          "minimum": 1,
+          "title": "Current Scene",
+          "type": "integer"
+        },
+        "pov_character": {
+          "title": "Pov Character",
+          "type": "string"
+        },
+        "participants": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Participants",
+          "type": "array"
+        },
+        "current_location": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Current Location"
+        }
+      },
+      "required": [
+        "story_id",
+        "current_episode",
+        "current_scene",
+        "pov_character",
+        "participants"
+      ],
+      "title": "RuntimeContext",
+      "type": "object"
+    },
+    "SceneContract": {
+      "properties": {
+        "scene_no": {
+          "maximum": 4,
+          "minimum": 1,
+          "title": "Scene No",
+          "type": "integer"
+        },
+        "scene_role": {
+          "title": "Scene Role",
+          "type": "string"
+        },
+        "required_function": {
+          "title": "Required Function",
+          "type": "string"
+        },
+        "must_not_resolve": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Must Not Resolve",
+          "type": "array"
+        }
+      },
+      "required": [
+        "scene_no",
+        "scene_role",
+        "required_function",
+        "must_not_resolve"
+      ],
+      "title": "SceneContract",
+      "type": "object"
+    },
+    "StoryState": {
+      "properties": {
+        "protagonist_goal": {
+          "title": "Protagonist Goal",
+          "type": "string"
+        },
+        "protagonist_emotion": {
+          "title": "Protagonist Emotion",
+          "type": "string"
+        },
+        "known_facts": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Known Facts",
+          "type": "array"
+        },
+        "open_loops": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Open Loops",
+          "type": "array"
+        },
+        "last_scene_result": {
+          "title": "Last Scene Result",
+          "type": "string"
+        }
+      },
+      "required": [
+        "protagonist_goal",
+        "protagonist_emotion",
+        "known_facts",
+        "open_loops",
+        "last_scene_result"
+      ],
+      "title": "StoryState",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "schema_version": {
+      "const": "story-context-v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "runtime": {
+      "$ref": "#/$defs/RuntimeContext"
+    },
+    "state": {
+      "$ref": "#/$defs/StoryState"
+    },
+    "boundary": {
+      "$ref": "#/$defs/EpisodeBoundary"
+    },
+    "scene_contract": {
+      "$ref": "#/$defs/SceneContract"
+    },
+    "constraints": {
+      "$ref": "#/$defs/GenerationConstraints"
+    }
+  },
+  "required": [
+    "schema_version",
+    "runtime",
+    "state",
+    "boundary",
+    "scene_contract",
+    "constraints"
+  ],
+  "title": "StoryContext",
+  "type": "object"
+}

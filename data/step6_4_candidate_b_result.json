@@ -1,0 +1,51 @@
+{
+  "candidate_a": {
+    "model": "gpt-5.6-sol",
+    "characters": 8556,
+    "dialogue_quote_count": 134,
+    "at_least_4500": true,
+    "within_8000": false,
+    "continuity_consistency": 5.0,
+    "relationship_progression": 4.0,
+    "plot_intersection": 4.0,
+    "emotional_accumulation": 5.0,
+    "story_quality": 5.0,
+    "transition_naturalness": 5.0,
+    "explanation_sufficiency": 4.0,
+    "dialogue_development": 4.0,
+    "reader_interest": 5.0,
+    "quality_mean": 4.555555555555555
+  },
+  "candidate_b": {
+    "variant": "candidate_b",
+    "model": "gpt-5.6-sol",
+    "reasoning_effort": "low",
+    "max_output_tokens": 12000,
+    "response_status": "completed",
+    "characters": 6976,
+    "dialogue_quote_count": 140,
+    "gates": {
+      "response_completed": true,
+      "at_least_4500": true,
+      "within_8000": true,
+      "not_mid_sentence": true,
+      "waterwheel_completed": true,
+      "conditional_alliance_completed": true,
+      "character_profile_consistent": true
+    },
+    "all_gates_pass": true,
+    "continuity_consistency": 5.0,
+    "relationship_progression": 5.0,
+    "plot_intersection": 5.0,
+    "emotional_accumulation": 5.0,
+    "story_quality": 5.0,
+    "transition_naturalness": 5.0,
+    "explanation_sufficiency": 5.0,
+    "dialogue_development": 4.0,
+    "reader_interest": 4.0,
+    "quality_mean": 4.777777777777778,
+    "initial_judge_valid": false,
+    "invalid_reason": "Detailed scene_plan was exposed to the quality judges, causing checklist-compliance bias.",
+    "adopted_evaluation": "step6_4_candidate_b_strict_result.json"
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "benchmark_id": "step7_teacher_vs_oss_baseline_v1",
+  "status": "not_ready",
+  "objective": "Measure the gap that SFT and LoRA must close without assuming parity in advance.",
+  "models": {
+    "teacher": {
+      "id": "gpt-5.6-sol",
+      "role": "quality_reference",
+      "reasoning_effort": "low",
+      "ready": true
+    },
+    "student_baseline": {
+      "id": "gpt-oss-120b",
+      "role": "pre_adaptation_baseline",
+      "endpoint_env": "GPT_OSS_BASE_URL",
+      "model_env": "GPT_OSS_MODEL",
+      "ready": false
+    }
+  },
+  "generation_contract": {
+    "target_characters": [5900, 7000],
+    "maximum_characters": 8000,
+    "same_prompt": true,
+    "same_story_context": true,
+    "same_retrieval_results": true,
+    "same_sampling_seed_when_supported": true,
+    "candidates_per_case": 3
+  },
+  "holdout": {
+    "minimum_cases": 9,
+    "required_strata": [
+      "異世界転生",
+      "異世界追放",
+      "悪役令嬢"
+    ],
+    "cases_per_stratum": 3,
+    "author_or_series_overlap_with_training": false,
+    "current_ready_cases": 1,
+    "ready": false
+  },
+  "quality_metrics": [
+    "completion_gate_pass_rate",
+    "strict_story_quality",
+    "strict_reader_interest",
+    "strict_dialogue_subtext",
+    "strict_emotional_effect",
+    "strict_narrative_voice",
+    "strict_pacing",
+    "human_pairwise_preference"
+  ],
+  "operational_metrics": [
+    "input_tokens",
+    "output_tokens",
+    "latency_seconds",
+    "api_cost_usd",
+    "gpu_seconds",
+    "estimated_total_cost_per_completed_episode"
+  ],
+  "adoption_rule": {
+    "all_completion_gates_required": true,
+    "human_preference_required": true,
+    "judge_mean_alone_is_sufficient": false,
+    "non_inferiority_margin": 0.25,
+    "minimum_human_comparisons_per_case": 3
+  },
+  "blockers": [
+    "GPT_OSS_BASE_URL is not configured.",
+    "GPT_OSS_MODEL is not configured.",
+    "Only one complete RAG benchmark case currently exists; at least nine are required.",
+    "Human pairwise evaluation assignments are not prepared."
+  ]
+}

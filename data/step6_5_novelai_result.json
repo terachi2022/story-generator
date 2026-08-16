@@ -1,0 +1,123 @@
+{
+  "comparison_note": "one_shot is the model-only control but invalid when truncated; continuation changes orchestration and is a system comparison",
+  "gpt_5_6_sol": {
+    "strict_story_quality": 4.0,
+    "strict_reader_interest": 3.0,
+    "strict_dialogue_subtext": 4.0,
+    "strict_emotional_effect": 4.0,
+    "strict_narrative_voice": 3.0,
+    "strict_pacing": 4.0,
+    "strict_mean": 3.6666666666666665
+  },
+  "novelai_one_shot": {
+    "provider": "NovelAI",
+    "model": "glm-4-6",
+    "context_limit": 1024,
+    "characters": 3916,
+    "dialogue_quote_count": 37,
+    "finish_reason": null,
+    "output_tokens": 3005,
+    "latency_seconds": 110.379,
+    "valid_for_quality_comparison": false,
+    "invalid_reason": "subscription context limit left insufficient output tokens"
+  },
+  "novelai_continuation": {
+    "provider": "NovelAI",
+    "model": "glm-4-6",
+    "mode": "short-context continuation",
+    "context_limit": 1024,
+    "characters": 6227,
+    "dialogue_quote_count": 107,
+    "calls": [
+      {
+        "call": 1,
+        "stage": "工房",
+        "characters": 880,
+        "total_characters": 880,
+        "output_tokens": 697,
+        "finish_reason": "stop",
+        "latency_seconds": 28.05
+      },
+      {
+        "call": 2,
+        "stage": "工房",
+        "characters": 586,
+        "total_characters": 1466,
+        "output_tokens": 478,
+        "finish_reason": "stop",
+        "latency_seconds": 18.242
+      },
+      {
+        "call": 3,
+        "stage": "水車小屋",
+        "characters": 887,
+        "total_characters": 2353,
+        "output_tokens": 700,
+        "finish_reason": "length",
+        "latency_seconds": 29.349
+      },
+      {
+        "call": 4,
+        "stage": "水車小屋",
+        "characters": 863,
+        "total_characters": 3216,
+        "output_tokens": 700,
+        "finish_reason": "length",
+        "latency_seconds": 28.903
+      },
+      {
+        "call": 5,
+        "stage": "限定実行",
+        "characters": 902,
+        "total_characters": 4118,
+        "output_tokens": 700,
+        "finish_reason": "length",
+        "latency_seconds": 22.242
+      },
+      {
+        "call": 6,
+        "stage": "限定実行",
+        "characters": 863,
+        "total_characters": 4981,
+        "output_tokens": 700,
+        "finish_reason": "length",
+        "latency_seconds": 31.761
+      },
+      {
+        "call": 7,
+        "stage": "限定実行",
+        "characters": 902,
+        "total_characters": 5883,
+        "output_tokens": 700,
+        "finish_reason": "length",
+        "latency_seconds": 26.067
+      },
+      {
+        "call": 8,
+        "stage": "対決",
+        "characters": 344,
+        "total_characters": 6227,
+        "output_tokens": 267,
+        "finish_reason": "stop",
+        "latency_seconds": 9.891
+      }
+    ],
+    "gates": {
+      "response_completed": true,
+      "at_least_4500": true,
+      "within_8000": true,
+      "waterwheel_completed": true,
+      "conditional_alliance_completed": true,
+      "character_profile_consistent": true
+    },
+    "all_gates_pass": true,
+    "valid_for_adoption_comparison": true,
+    "strict_story_quality": 3.0,
+    "strict_reader_interest": 4.0,
+    "strict_dialogue_subtext": 4.0,
+    "strict_emotional_effect": 3.0,
+    "strict_narrative_voice": 4.0,
+    "strict_pacing": 4.0,
+    "strict_mean": 3.6666666666666665
+  }
+}

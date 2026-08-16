@@ -1,0 +1,221 @@
+{
+  "$defs": {
+    "Character": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "role": {
+          "title": "Role",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "role"
+      ],
+      "title": "Character",
+      "type": "object"
+    },
+    "Intersection": {
+      "properties": {
+        "node_id": {
+          "title": "Node Id",
+          "type": "string"
+        },
+        "main_line": {
+          "title": "Main Line",
+          "type": "string"
+        },
+        "sub_line": {
+          "title": "Sub Line",
+          "type": "string"
+        },
+        "episode": {
+          "minimum": 1,
+          "title": "Episode",
+          "type": "integer"
+        },
+        "effect": {
+          "title": "Effect",
+          "type": "string"
+        }
+      },
+      "required": [
+        "node_id",
+        "main_line",
+        "sub_line",
+        "episode",
+        "effect"
+      ],
+      "title": "Intersection",
+      "type": "object"
+    },
+    "PlotNode": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "line": {
+          "title": "Line",
+          "type": "string"
+        },
+        "episode": {
+          "minimum": 1,
+          "title": "Episode",
+          "type": "integer"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "status": {
+          "title": "Status",
+          "type": "string"
+        },
+        "requires": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Requires",
+          "type": "array"
+        },
+        "reveals": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Reveals",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "line",
+        "episode",
+        "label",
+        "status"
+      ],
+      "title": "PlotNode",
+      "type": "object"
+    },
+    "RelationshipState": {
+      "properties": {
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "target": {
+          "title": "Target",
+          "type": "string"
+        },
+        "valid_from_episode": {
+          "minimum": 1,
+          "title": "Valid From Episode",
+          "type": "integer"
+        },
+        "valid_to_episode": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid To Episode"
+        },
+        "relation": {
+          "title": "Relation",
+          "type": "string"
+        },
+        "trust": {
+          "maximum": 5,
+          "minimum": 1,
+          "title": "Trust",
+          "type": "integer"
+        },
+        "stance": {
+          "title": "Stance",
+          "type": "string"
+        },
+        "known_facts": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Known Facts",
+          "type": "array"
+        }
+      },
+      "required": [
+        "source",
+        "target",
+        "valid_from_episode",
+        "relation",
+        "trust",
+        "stance"
+      ],
+      "title": "RelationshipState",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "schema_version": {
+      "default": "story-graph-v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "story_id": {
+      "title": "Story Id",
+      "type": "string"
+    },
+    "characters": {
+      "items": {
+        "$ref": "#/$defs/Character"
+      },
+      "title": "Characters",
+      "type": "array"
+    },
+    "relationship_states": {
+      "items": {
+        "$ref": "#/$defs/RelationshipState"
+      },
+      "title": "Relationship States",
+      "type": "array"
+    },
+    "plot_nodes": {
+      "items": {
+        "$ref": "#/$defs/PlotNode"
+      },
+      "title": "Plot Nodes",
+      "type": "array"
+    },
+    "intersections": {
+      "items": {
+        "$ref": "#/$defs/Intersection"
+      },
+      "title": "Intersections",
+      "type": "array"
+    }
+  },
+  "required": [
+    "story_id",
+    "characters",
+    "relationship_states",
+    "plot_nodes",
+    "intersections"
+  ],
+  "title": "StoryGraph",
+  "type": "object"
+}

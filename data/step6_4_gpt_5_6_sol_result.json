@@ -1,0 +1,17 @@
+{
+  "model": "gpt-5.6-sol",
+  "characters": 8556,
+  "dialogue_quote_count": 134,
+  "at_least_4500": true,
+  "within_8000": false,
+  "continuity_consistency": 5.0,
+  "relationship_progression": 4.0,
+  "plot_intersection": 4.0,
+  "emotional_accumulation": 5.0,
+  "story_quality": 5.0,
+  "transition_naturalness": 5.0,
+  "explanation_sufficiency": 4.0,
+  "dialogue_development": 4.0,
+  "reader_interest": 5.0,
+  "quality_mean": 4.555555555555555
+}

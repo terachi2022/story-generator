@@ -1,0 +1,28 @@
+[
+  {
+    "variant": "control",
+    "non_empty/value": true,
+    "within_8000_characters/value": true,
+    "at_least_4500_characters/value": false,
+    "continuity_consistency/value": 3.0,
+    "relationship_progression/value": 3.0,
+    "plot_intersection/value": 3.0,
+    "story_quality/value": 3.0,
+    "emotional_accumulation/value": 3.0,
+    "quality_mean": 3.0,
+    "characters": 2164
+  },
+  {
+    "variant": "rag",
+    "non_empty/value": true,
+    "within_8000_characters/value": true,
+    "at_least_4500_characters/value": false,
+    "continuity_consistency/value": 4.0,
+    "relationship_progression/value": 3.0,
+    "plot_intersection/value": 3.0,
+    "story_quality/value": 3.0,
+    "emotional_accumulation/value": 4.0,
+    "quality_mean": 3.4,
+    "characters": 2098
+  }
+]

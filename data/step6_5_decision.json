@@ -1,0 +1,23 @@
+{
+  "step": "6-5",
+  "candidate": "NovelAI glm-4-6 short-context continuation",
+  "decision": "rejected",
+  "decided_at": "2026-08-16",
+  "reasons": [
+    "The one-shot prompt was incomplete and could not be used for a model-only comparison.",
+    "The completed result required NovelAI-specific multi-call orchestration, so the strict mean of 3.67 is not directly comparable to the GPT-5.6 Sol one-shot result.",
+    "Strict story quality and emotional effect remained at 3.",
+    "Eight generation calls increased latency and continuity-management complexity."
+  ],
+  "artifacts_retained": [
+    "step6_5_novelai_model_comparison.ipynb",
+    "data/step6_5_novelai_result.json",
+    "data/step6_5_novelai_output.txt",
+    "data/step6_5_novelai_one_shot_invalid.txt"
+  ],
+  "promotion": {
+    "prompt_alias": false,
+    "release_candidate": false,
+    "carry_to_step7_baseline": false
+  }
+}
